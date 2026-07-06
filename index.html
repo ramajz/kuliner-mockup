@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KulinerLumajang.id — Temukan Kuliner Enak di Lumajang</title>
+    <title>KulinerLumajang.id — Segera Hadir</title>
+    <meta name="description" content="Platform kuliner terlengkap di Lumajang. Segera hadir! Daftar sekarang untuk jadi yang pertama tahu saat kami meluncur.">
+    <meta name="theme-color" content="#ea580c">
     <style>
-        /* Design System */
         :root {
             --color-bg: #fafaf9;
             --color-surface: #ffffff;
@@ -13,20 +14,17 @@
             --color-muted: #78716c;
             --color-border: #e7e5e4;
             --color-accent: #ea580c;
+            --color-accent-hover: #c2410c;
             --color-accent-light: #fff7ed;
-            --color-star: #f59e0b;
+            --color-success: #16a34a;
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
             --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -34,20 +32,17 @@
             color: var(--color-ink);
             line-height: 1.5;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Header */
         .header {
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-border);
-            padding: 16px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            padding: 20px;
         }
 
         .header-inner {
-            max-width: 640px;
+            max-width: 560px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -64,359 +59,191 @@
             gap: 8px;
         }
 
-        .logo-icon {
-            font-size: 24px;
-        }
+        .logo-icon { font-size: 24px; }
 
         .header-badge {
             font-size: 12px;
-            color: var(--color-muted);
-            background: var(--color-bg);
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, var(--color-accent) 0%, #c2410c 100%);
-            padding: 48px 20px 40px;
-            text-align: center;
-        }
-
-        .hero-inner {
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: white;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 24px;
-        }
-
-        /* Search */
-        .search-box {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: 6px;
-            display: flex;
-            gap: 6px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .search-input {
-            flex: 1;
-            border: none;
-            padding: 14px 16px;
-            font-size: 16px;
-            background: transparent;
-            outline: none;
-            color: var(--color-ink);
-        }
-
-        .search-input::placeholder {
-            color: var(--color-muted);
-        }
-
-        .search-btn {
-            background: var(--color-accent);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: var(--radius-md);
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .search-btn:hover {
-            background: #c2410c;
-        }
-
-        /* Quick Tags */
-        .quick-tags {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
-
-        .quick-tag {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .quick-tag:hover {
-            background: rgba(255,255,255,0.35);
-        }
-
-        /* Content */
-        .content {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 24px 20px 40px;
-        }
-
-        /* Section Header */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--color-ink);
-        }
-
-        .section-link {
-            font-size: 14px;
             color: var(--color-accent);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        /* Filter Pills */
-        .filters {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            margin-bottom: 20px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .filter-pill {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--color-muted);
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .filter-pill.active {
-            background: var(--color-accent);
-            border-color: var(--color-accent);
-            color: white;
-        }
-
-        .filter-pill:hover:not(.active) {
-            border-color: var(--color-accent);
-            color: var(--color-accent);
-        }
-
-        /* Listing Card */
-        .listing-card {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--color-border);
-            transition: box-shadow 0.2s;
-        }
-
-        .listing-card:hover {
-            box-shadow: var(--shadow-md);
-        }
-
-        .listing-image {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            position: relative;
-        }
-
-        .listing-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: var(--color-accent);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .listing-body {
-            padding: 16px;
-        }
-
-        .listing-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 8px;
-        }
-
-        .listing-name {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--color-ink);
-            line-height: 1.3;
-        }
-
-        .listing-rating {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--color-star);
-            white-space: nowrap;
-        }
-
-        .listing-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 12px;
-            font-size: 13px;
-            color: var(--color-muted);
-        }
-
-        .listing-meta span {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .listing-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 10px 16px;
-            border-radius: var(--radius-sm);
-            font-size: 13px;
-            font-weight: 600;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: none;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--color-accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #c2410c;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--color-border);
-            color: var(--color-ink);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--color-accent);
-            color: var(--color-accent);
-        }
-
-        /* Stats Bar */
-        .stats-bar {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            padding: 20px;
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            margin-bottom: 24px;
-            border: 1px solid var(--color-border);
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--color-accent);
-        }
-
-        .stat-label {
-            font-size: 12px;
-            color: var(--color-muted);
-            margin-top: 2px;
-        }
-
-        /* CTA Section */
-        .cta-section {
             background: var(--color-accent-light);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            text-align: center;
-            margin-top: 32px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
             border: 1px solid #fed7aa;
         }
 
-        .cta-section h3 {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--color-ink);
-            margin-bottom: 8px;
+        /* Main */
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 40px;
         }
 
-        .cta-section p {
-            font-size: 14px;
-            color: var(--color-muted);
-            margin-bottom: 16px;
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 32px 24px;
+            text-align: center;
         }
 
-        .cta-btn {
-            display: inline-block;
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-accent);
+            background: var(--color-accent-light);
+            border: 1px solid #fed7aa;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
             background: var(--color-accent);
-            color: white;
-            padding: 12px 32px;
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        h1 .accent { color: var(--color-accent); }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--color-muted);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* Form */
+        .form {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .field { display: flex; flex-direction: column; gap: 6px; }
+
+        .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-ink);
+        }
+
+        .input {
+            width: 100%;
+            padding: 13px 14px;
+            font-size: 15px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background: var(--color-bg);
+            color: var(--color-ink);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input::placeholder { color: var(--color-muted); }
+
+        .input:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(234,88,12,0.12);
+            background: var(--color-surface);
+        }
+
+        .input.error { border-color: #dc2626; }
+
+        .error-text {
+            font-size: 12px;
+            color: #dc2626;
+            display: none;
+        }
+
+        .error-text.show { display: block; }
+
+        .submit-btn {
+            margin-top: 6px;
+            width: 100%;
+            background: var(--color-accent);
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
             border-radius: var(--radius-sm);
             font-size: 15px;
             font-weight: 600;
-            text-decoration: none;
+            cursor: pointer;
             transition: background 0.2s;
         }
 
-        .cta-btn:hover {
-            background: #c2410c;
+        .submit-btn:hover { background: var(--color-accent-hover); }
+
+        .form-note {
+            font-size: 12px;
+            color: var(--color-muted);
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        /* Success state */
+        .success {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .success.show { display: flex; }
+        .form.hide { display: none; }
+        .subtitle.hide, .pill.hide, h1.hide { display: none; }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: var(--color-success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .success h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .success p {
+            font-size: 14px;
+            color: var(--color-muted);
+            max-width: 320px;
         }
 
         /* Footer */
         .footer {
             text-align: center;
-            padding: 32px 20px;
+            padding: 24px 20px;
             color: var(--color-muted);
             font-size: 13px;
         }
@@ -426,20 +253,13 @@
             text-decoration: none;
         }
 
-        /* Responsive */
-        @media (min-width: 640px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .listing-image {
-                height: 200px;
-            }
+        @media (min-width: 560px) {
+            h1 { font-size: 34px; }
+            .card { padding: 40px 36px; }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="header-inner">
             <a href="#" class="logo">
@@ -450,143 +270,116 @@
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-inner">
-            <h1>Cari Kuliner Enak?</h1>
-            <p>Temukan restoran, warung, dan jajanan terbaik di Lumajang</p>
-            
-            <div class="search-box">
-                <input type="text" class="search-input" placeholder="Cari sate, bakso, nasi pecel...">
-                <button class="search-btn">Cari</button>
-            </div>
+    <main class="main">
+        <div class="card">
+            <span class="pill" id="pill"><span class="dot"></span> Segera Hadir</span>
 
-            <div class="quick-tags">
-                <span class="quick-tag">🥩 Sate</span>
-                <span class="quick-tag">🍲 Bakso</span>
-                <span class="quick-tag">🍚 Nasi Pecel</span>
-                <span class="quick-tag">🍜 Mie</span>
-                <span class="quick-tag">☕ Kopi</span>
-            </div>
-        </div>
-    </section>
+            <h1 id="title">Kuliner Enak Lumajang, <span class="accent">Dalam Satu Aplikasi</span></h1>
 
-    <!-- Content -->
-    <main class="content">
-        <!-- Stats -->
-        <div class="stats-bar">
-            <div class="stat">
-                <div class="stat-value">85+</div>
-                <div class="stat-label">Kuliner</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value">2.5K</div>
-                <div class="stat-label">Review</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value">4.7</div>
-                <div class="stat-label">Rating Avg</div>
-            </div>
-        </div>
+            <p class="subtitle" id="subtitle">
+                Kami sedang menyiapkan sesuatu yang lezat! Daftarkan dirimu untuk jadi
+                yang pertama tahu saat KulinerLumajang.id resmi meluncur.
+            </p>
 
-        <!-- Section: Populer -->
-        <div class="section-header">
-            <h2 class="section-title">🔥 Populer Minggu Ini</h2>
-            <a href="#" class="section-link">Lihat Semua</a>
-        </div>
+            <form class="form" id="waitlistForm" novalidate>
+                <div class="field">
+                    <label class="label" for="nama">Nama</label>
+                    <input class="input" type="text" id="nama" name="nama" placeholder="Nama lengkap kamu" autocomplete="name">
+                    <span class="error-text" id="err-nama">Nama wajib diisi.</span>
+                </div>
 
-        <!-- Filters -->
-        <div class="filters">
-            <span class="filter-pill active">Semua</span>
-            <span class="filter-pill">Sate</span>
-            <span class="filter-pill">Bakso</span>
-            <span class="filter-pill">Nasi</span>
-            <span class="filter-pill">Mie</span>
-            <span class="filter-pill">Kopi</span>
-            <span class="filter-pill">Dessert</span>
-        </div>
+                <div class="field">
+                    <label class="label" for="email">Email</label>
+                    <input class="input" type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email">
+                    <span class="error-text" id="err-email">Masukkan email yang valid.</span>
+                </div>
 
-        <!-- Listing 1 -->
-        <div class="listing-card">
-            <div class="listing-image">
-                🥩
-                <span class="listing-badge">⭐ Premium</span>
-            </div>
-            <div class="listing-body">
-                <div class="listing-top">
-                    <div class="listing-name">Sate Sapi Pak Karso</div>
-                    <div class="listing-rating">⭐ 4.8</div>
+                <div class="field">
+                    <label class="label" for="wa">No. WhatsApp</label>
+                    <input class="input" type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="numeric">
+                    <span class="error-text" id="err-wa">Masukkan nomor WhatsApp yang valid.</span>
                 </div>
-                <div class="listing-meta">
-                    <span>📍 Jl. Ahmad Yani No. 45</span>
-                    <span>💰 Rp20.000 - 35.000</span>
-                    <span>🕐 10.00 - 22.00</span>
-                </div>
-                <div class="listing-actions">
-                    <a href="#" class="btn btn-primary">Booking Sekarang</a>
-                    <a href="#" class="btn btn-outline">📍 Maps</a>
-                </div>
-            </div>
-        </div>
 
-        <!-- Listing 2 -->
-        <div class="listing-card">
-            <div class="listing-image" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
-                🍚
-            </div>
-            <div class="listing-body">
-                <div class="listing-top">
-                    <div class="listing-name">Nasi Pecel Mbok Darmi</div>
-                    <div class="listing-rating">⭐ 4.7</div>
-                </div>
-                <div class="listing-meta">
-                    <span>📍 Jl. PB Sudirman No. 23</span>
-                    <span>💰 Rp12.000 - 18.000</span>
-                    <span>🕐 06.00 - 14.00</span>
-                </div>
-                <div class="listing-actions">
-                    <a href="#" class="btn btn-primary">Booking Sekarang</a>
-                    <a href="#" class="btn btn-outline">📍 Maps</a>
-                </div>
-            </div>
-        </div>
+                <button type="submit" class="submit-btn">Daftar Sekarang</button>
+                <p class="form-note">Gratis · Tanpa spam · Info langsung ke WhatsApp kamu</p>
+            </form>
 
-        <!-- Listing 3 -->
-        <div class="listing-card">
-            <div class="listing-image" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
-                🍲
+            <div class="success" id="success">
+                <div class="success-icon">✓</div>
+                <h2>Terima kasih, <span id="successName">Sahabat Kuliner</span>!</h2>
+                <p>Pendaftaranmu berhasil. Kami akan menghubungi kamu lewat WhatsApp begitu KulinerLumajang.id meluncur. Sampai jumpa!</p>
             </div>
-            <div class="listing-body">
-                <div class="listing-top">
-                    <div class="listing-name">Bakso President Lumajang</div>
-                    <div class="listing-rating">⭐ 4.6</div>
-                </div>
-                <div class="listing-meta">
-                    <span>📍 Jl. Jaksa Agung Suprapto 12</span>
-                    <span>💰 Rp15.000 - 25.000</span>
-                    <span>🕐 10.00 - 21.00</span>
-                </div>
-                <div class="listing-actions">
-                    <a href="#" class="btn btn-primary">Booking Sekarang</a>
-                    <a href="#" class="btn btn-outline">📍 Maps</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA -->
-        <div class="cta-section">
-            <h3>Punya Warung atau Restoran?</h3>
-            <p>Daftarkan bisnis kuliner Anda dan dapatkan lebih banyak pelanggan!</p>
-            <a href="#" class="cta-btn">Daftar Gratis →</a>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <p>© 2026 KulinerLumajang.id — Dibuat ❤️ di Lumajang</p>
-        <p style="margin-top: 8px;">
-            <a href="#">Tentang</a> · <a href="#">Kontak</a> · <a href="#">Syarat & Ketentuan</a>
-        </p>
     </footer>
+
+    <script>
+        (function () {
+            var form = document.getElementById('waitlistForm');
+            var success = document.getElementById('success');
+
+            var fields = {
+                nama: document.getElementById('nama'),
+                email: document.getElementById('email'),
+                wa: document.getElementById('wa')
+            };
+            var errors = {
+                nama: document.getElementById('err-nama'),
+                email: document.getElementById('err-email'),
+                wa: document.getElementById('err-wa')
+            };
+
+            function setError(key, show) {
+                fields[key].classList.toggle('error', show);
+                errors[key].classList.toggle('show', show);
+            }
+
+            function isValidEmail(v) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+            }
+
+            function isValidWa(v) {
+                var digits = v.replace(/\D/g, '');
+                return digits.length >= 9 && digits.length <= 15;
+            }
+
+            Object.keys(fields).forEach(function (key) {
+                fields[key].addEventListener('input', function () {
+                    if (fields[key].classList.contains('error')) setError(key, false);
+                });
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                var nama = fields.nama.value.trim();
+                var email = fields.email.value.trim();
+                var wa = fields.wa.value.trim();
+
+                var ok = true;
+                if (!nama) { setError('nama', true); ok = false; }
+                if (!isValidEmail(email)) { setError('email', true); ok = false; }
+                if (!isValidWa(wa)) { setError('wa', true); ok = false; }
+                if (!ok) return;
+
+                // Simpan sementara di perangkat (mockup). Nantinya kirim ke backend.
+                try {
+                    var list = JSON.parse(localStorage.getItem('kl_waitlist') || '[]');
+                    list.push({ nama: nama, email: email, wa: wa, ts: Date.now() });
+                    localStorage.setItem('kl_waitlist', JSON.stringify(list));
+                } catch (err) {}
+
+                document.getElementById('successName').textContent = nama;
+                document.getElementById('pill').classList.add('hide');
+                document.getElementById('title').classList.add('hide');
+                document.getElementById('subtitle').classList.add('hide');
+                form.classList.add('hide');
+                success.classList.add('show');
+            });
+        })();
+    </script>
 </body>
 </html>
